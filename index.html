@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>AI 시험노트·모의문제 생성기</title>
+  <link rel="stylesheet" href="/style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <section class="panel">
+      <h1>AI 시험노트·모의문제 생성기</h1>
+      <p class="sub">시험범위 입력 → 공개 자료 탐색 → 요약노트 → 모의문제 → 범위 검증 → PDF/HWPX</p>
+
+      <div class="grid">
+        <label>AI
+          <select id="provider">
+            <option value="openai">OpenAI GPT</option>
+            <option value="gemini">Google Gemini</option>
+          </select>
+        </label>
+        <label>API Key
+          <input id="apiKey" type="password"
+            placeholder="OpenAI 또는 Gemini API Key"
+            autocomplete="off" autocapitalize="off" spellcheck="false"/>
+          <span class="mini">키는 저장하지 않고 이번 생성 요청에만 사용됩니다.</span>
+        </label>
+        <label>학년
+          <input id="grade" value="고1" placeholder="예: 고1"/>
+        </label>
+        <label>과목
+          <input id="subject" value="공통수학1" placeholder="예: 공통수학1"/>
+        </label>
+        <label>교육과정
+          <input id="curriculum" value="2022 개정 교육과정"/>
+        </label>
+      </div>
+
+      <label>시험범위
+        <textarea id="scope" rows="5" placeholder="예: 다항식의 연산, 항등식과 나머지정리, 인수분해"></textarea>
+      </label>
+
+      <div class="grid">
+        <label>문항 수
+          <input id="totalQuestions" type="number" min="1" max="50" value="20"/>
+        </label>
+        <label>난이도
+          <select id="difficulty">
+            <option value="easy">쉬움</option>
+            <option value="normal" selected>보통</option>
+            <option value="hard">어려움</option>
+          </select>
+        </label>
+      </div>
+
+      <label>객관식 비율 <b><span id="ratioValue">50</span>%</b>
+        <input id="objectiveRatio" type="range" min="0" max="100" step="1" value="50"/>
+      </label>
+      <p id="ratioPreview" class="mini"></p>
+
+      <button id="generateBtn">요약노트 + 모의문제 만들기</button>
+      <div id="status"></div>
+    </section>
+
+    <section id="actions" class="actions hidden">
+      <button id="pdfBtn">PDF 다운로드</button>
+      <button id="hwpxBtn">HWPX 다운로드</button>
+    </section>
+
+    <article id="printArea" class="paper hidden"></article>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
